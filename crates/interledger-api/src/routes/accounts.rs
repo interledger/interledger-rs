@@ -526,7 +526,7 @@ fn notify_user(
     rx.forward(ws_tx)
         .map(|result| {
             if let Err(e) = result {
-                eprintln!("websocket send error: {}", e);
+                error!("websocket send error: {}", e);
             }
         })
         .then(futures::future::ok)
@@ -549,7 +549,7 @@ fn notify_all_payments(
     rx.forward(ws_tx)
         .map(|result| {
             if let Err(e) = result {
-                eprintln!("websocket send error: {}", e);
+                error!("websocket send error: {}", e);
             }
         })
         .then(futures::future::ok)

@@ -1148,9 +1148,6 @@ mod fuzzing {
         }
         .build();
 
-        println!("{:?}", pkt.buffer_unencrypted.chunk());
-        println!("{:?}", other.buffer_unencrypted.chunk());
-
         assert_eq!(pkt, other);
     }
 }
